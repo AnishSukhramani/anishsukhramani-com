@@ -218,18 +218,17 @@ export function NavDock() {
         <NavRailContent />
       </aside>
 
-      {/* Mobile top bar: safe-area top + symmetric columns so the mark sits in true horizontal center */}
+      {/* Mobile top bar: centered mark with reserved space so right controls stay clickable */}
       <div className="fixed left-0 right-0 top-0 z-40 pt-[env(safe-area-inset-top,0px)] lg:hidden">
-        <div className="grid h-14 w-full grid-cols-[1fr_minmax(0,3fr)_1fr] items-center gap-x-2 border-b border-white/10 bg-sidebar/90 px-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:bg-sidebar/88 dark:shadow-[0_8px_30px_rgb(0,0,0,0.15)] sm:gap-x-3 sm:px-4">
-          <div className="min-w-0" aria-hidden />
+        <div className="relative flex h-14 w-full items-center justify-end gap-1 border-b border-white/10 bg-sidebar/90 px-3 shadow-[0_8px_30px_rgb(0,0,0,0.04)] backdrop-blur-xl dark:bg-sidebar/88 dark:shadow-[0_8px_30px_rgb(0,0,0,0.15)] sm:gap-2 sm:px-4">
           <Link
             href="/"
-            className="focus-ring flex h-full min-h-11 w-full min-w-0 origin-center items-stretch justify-center rounded-lg px-1 py-1 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] hover:opacity-90 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
+            className="focus-ring absolute left-1/2 top-1/2 z-0 flex h-11 max-h-full max-w-[calc(100%-8.75rem)] min-w-0 -translate-x-1/2 -translate-y-1/2 origin-center items-stretch justify-center rounded-lg px-1 py-1 transition-[transform,opacity] duration-200 ease-[cubic-bezier(0.175,0.885,0.32,1.275)] hover:opacity-90 active:scale-[0.98] motion-reduce:transition-none motion-reduce:active:scale-100"
             aria-label="Home"
           >
-            <BrandMark variant="mobile" className="w-full max-w-full" />
+            <BrandMark variant="mobile" className="max-w-full" />
           </Link>
-          <div className="flex min-w-0 items-center justify-end gap-2">
+          <div className="relative z-10 flex shrink-0 items-center justify-end gap-1 sm:gap-2">
             <ThemeToggle />
             <ReadModeToggle />
             <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>

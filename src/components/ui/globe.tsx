@@ -24,10 +24,9 @@ type GlobeConfig = {
 
 function GlobeMesh({ config }: { config: GlobeConfig }) {
   const groupRef = useRef<Group>(null);
-  const globeRef = useRef<ThreeGlobe | null>(null);
 
-  useMemo(() => {
-    const globe = new ThreeGlobe()
+  const globe = useMemo(() => {
+    const instance = new ThreeGlobe()
       .hexPolygonsData((countries as { features: object[] }).features)
       .hexPolygonResolution(3)
       .hexPolygonMargin(0.75)
@@ -36,7 +35,7 @@ function GlobeMesh({ config }: { config: GlobeConfig }) {
       .atmosphereAltitude(config.atmosphereAltitude)
       .hexPolygonColor(() => config.polygonColor);
 
-    const globeMaterial = globe.globeMaterial() as unknown as {
+    const globeMaterial = instance.globeMaterial() as unknown as {
       color: Color;
       emissive: Color;
       emissiveIntensity: number;
@@ -50,7 +49,8 @@ function GlobeMesh({ config }: { config: GlobeConfig }) {
     globeMaterial.shininess = config.shininess;
     globeMaterial.transparent = true;
     globeMaterial.opacity = 0;
-    globeRef.current = globe;
+
+    return instance;
   }, [config]);
 
   useFrame(() => {
@@ -58,7 +58,7 @@ function GlobeMesh({ config }: { config: GlobeConfig }) {
     groupRef.current.rotation.y += config.rotateSpeed ?? 0.0018;
   });
 
-  return globeRef.current ? <primitive ref={groupRef} object={globeRef.current} /> : null;
+  return <primitive ref={groupRef} object={globe} />;
 }
 
 export function World({ globeConfig }: { globeConfig: GlobeConfig }) {

@@ -1,8 +1,6 @@
 import { Shield } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const LEAD = "Speed cannot compromise security.";
-
 type SecureCalloutProps = {
   className?: string;
 };
@@ -20,19 +18,35 @@ export function SecureCallout({ className }: SecureCalloutProps) {
         aria-hidden
       />
       <h2 className="font-heading text-section font-semibold tracking-tight text-foreground">
-        The Compliance Standard
+        Security, privacy, and responsible AI development
       </h2>
       <p className="mt-4 text-prose font-medium leading-relaxed text-foreground">
-        {LEAD}
+        Working in healthcare technology has made me particularly aware of the
+        responsibilities involved in handling sensitive information and operating
+        customer-facing systems.
       </p>
       <p className="mt-4 text-prose leading-relaxed text-muted-foreground">
-        I currently engineer AI systems for{" "}
-        <strong className="font-semibold text-foreground">Neurality Health</strong>
-        , a Silicon Valley startup operating in the highly regulated medical
-        sector. This environment requires absolute discipline. The code I ship is
-        HIPAA-compliant, the documentation is exhaustive, and the delivery is
-        built for high-accountability engineering teams. I bring this exact
-        standard of enterprise rigor to every codebase I touch.
+        I treat access to a client&apos;s infrastructure, source code, credentials,
+        and business data as a responsibility that must be earned and respected.
+      </p>
+      <p className="mt-4 text-prose leading-relaxed text-muted-foreground">
+        My approach includes working within approved access boundaries, minimizing
+        unnecessary permissions, protecting sensitive information, and respecting
+        organizational security and data-handling policies.
+      </p>
+      <p className="mt-4 text-prose leading-relaxed text-muted-foreground">
+        When using AI-assisted development tools, I consider what information those
+        tools are permitted to access and which data must remain within approved
+        environments.
+      </p>
+      <p className="mt-4 text-prose leading-relaxed text-muted-foreground">
+        I also recognize that security and regulatory compliance are
+        organization-wide responsibilities that require appropriate controls,
+        review, and validation.
+      </p>
+      <p className="mt-4 text-prose leading-relaxed text-muted-foreground">
+        I won&apos;t make promises about compliance or security that cannot be
+        substantiated.
       </p>
     </section>
   );

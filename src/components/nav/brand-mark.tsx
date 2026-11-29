@@ -18,7 +18,7 @@ export function BrandMark({ className, variant = "rail" }: BrandMarkProps) {
     return (
       <span
         className={cn(
-          "relative flex h-full min-h-0 w-full min-w-0 max-w-full items-stretch justify-center",
+          "relative flex h-full min-h-0 w-auto min-w-0 max-w-full items-stretch justify-center",
           className
         )}
       >
@@ -27,7 +27,7 @@ export function BrandMark({ className, variant = "rail" }: BrandMarkProps) {
           alt=""
           width={640}
           height={120}
-          sizes="(max-width: 1024px) 95vw, 400px"
+          sizes="(max-width: 1024px) 55vw, 400px"
           className="block h-full w-auto max-w-full object-contain object-center dark:hidden"
         />
         <Image
@@ -35,7 +35,7 @@ export function BrandMark({ className, variant = "rail" }: BrandMarkProps) {
           alt=""
           width={640}
           height={120}
-          sizes="(max-width: 1024px) 95vw, 400px"
+          sizes="(max-width: 1024px) 55vw, 400px"
           className="hidden h-full w-auto max-w-full object-contain object-center dark:block"
         />
       </span>
