@@ -1,26 +1,131 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { BrandImage, buildBrandedAlt } from "@/components/media/brand-image";
 import { JsonLd } from "@/components/seo/json-ld";
 import { absolutePublicUrl } from "@/lib/seo/public-url";
 import { buildPersonJsonLd, formatSeoPageTitle } from "@/lib/seo/seo";
 
 const canonical = absolutePublicUrl("/about");
-const personJsonLd = buildPersonJsonLd();
 
 const ABOUT_DESCRIPTION =
   "Applied AI and Software Engineer based in India, building AI agents, intelligent workflows, and software that solves real-world problems.";
 
+const SPACE_XSI_PHOTO = {
+  src: "/spacexsi-community-anish-sukhramani.jpg",
+  width: 819,
+  height: 1024,
+  alt: "Anish Sukhramani speaking with attendees at a SpaceXSI community event",
+  title: "Anish Sukhramani at a SpaceXSI community event",
+  context: "SpaceXSI community event",
+} as const;
+
+const PORTRAIT_PHOTO = {
+  src: "/anish-sukhramani-portrait.jpg",
+  width: 819,
+  height: 1024,
+  alt: "Portrait of Anish Sukhramani",
+  title: "Anish Sukhramani portrait",
+  context: "Portrait",
+} as const;
+
+const SEDS_PHOTO = {
+  src: "/seds-nebula-vice-president-anish-sukhramani.jpg",
+  width: 819,
+  height: 1024,
+  alt: "Anish Sukhramani, first Vice President of SEDS Nebula (Students for Exploration and Development of Space)",
+  title: "Anish Sukhramani, first Vice President of SEDS Nebula",
+  context: "SEDS Nebula",
+} as const;
+
+const spaceXsiPhotoUrl = absolutePublicUrl(SPACE_XSI_PHOTO.src);
+const spaceXsiPhotoAlt = buildBrandedAlt(SPACE_XSI_PHOTO.alt, SPACE_XSI_PHOTO.context);
+const portraitPhotoUrl = absolutePublicUrl(PORTRAIT_PHOTO.src);
+const portraitPhotoAlt = buildBrandedAlt(PORTRAIT_PHOTO.alt, PORTRAIT_PHOTO.context);
+const sedsPhotoUrl = absolutePublicUrl(SEDS_PHOTO.src);
+const sedsPhotoAlt = buildBrandedAlt(SEDS_PHOTO.alt, SEDS_PHOTO.context);
+const aboutTitle = formatSeoPageTitle("About");
+
+function photoImageObject(
+  url: string,
+  photo: { width: number; height: number; title: string },
+  description: string
+) {
+  return {
+    "@type": "ImageObject",
+    url,
+    contentUrl: url,
+    width: photo.width,
+    height: photo.height,
+    name: photo.title,
+    caption: photo.title,
+    description,
+  };
+}
+
+const personJsonLd = {
+  ...buildPersonJsonLd(),
+  image: [
+    photoImageObject(portraitPhotoUrl, PORTRAIT_PHOTO, portraitPhotoAlt),
+    photoImageObject(spaceXsiPhotoUrl, SPACE_XSI_PHOTO, spaceXsiPhotoAlt),
+    photoImageObject(sedsPhotoUrl, SEDS_PHOTO, sedsPhotoAlt),
+  ],
+};
+
 export const metadata: Metadata = {
-  title: formatSeoPageTitle("About"),
+  title: { absolute: aboutTitle },
   description: ABOUT_DESCRIPTION,
   alternates: { canonical },
-  openGraph: { url: canonical, description: ABOUT_DESCRIPTION },
+  openGraph: {
+    title: aboutTitle,
+    description: ABOUT_DESCRIPTION,
+    url: canonical,
+    images: [
+      {
+        url: portraitPhotoUrl,
+        alt: portraitPhotoAlt,
+        width: PORTRAIT_PHOTO.width,
+        height: PORTRAIT_PHOTO.height,
+      },
+      {
+        url: spaceXsiPhotoUrl,
+        alt: spaceXsiPhotoAlt,
+        width: SPACE_XSI_PHOTO.width,
+        height: SPACE_XSI_PHOTO.height,
+      },
+      {
+        url: sedsPhotoUrl,
+        alt: sedsPhotoAlt,
+        width: SEDS_PHOTO.width,
+        height: SEDS_PHOTO.height,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: aboutTitle,
+    description: ABOUT_DESCRIPTION,
+    images: [portraitPhotoUrl, spaceXsiPhotoUrl, sedsPhotoUrl],
+  },
 };
 
 const gallery = [
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80",
-  "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80",
-  "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80",
+  {
+    src: SPACE_XSI_PHOTO.src,
+    alt: SPACE_XSI_PHOTO.alt,
+    title: SPACE_XSI_PHOTO.title,
+    context: SPACE_XSI_PHOTO.context,
+  },
+  {
+    src: PORTRAIT_PHOTO.src,
+    alt: PORTRAIT_PHOTO.alt,
+    title: PORTRAIT_PHOTO.title,
+    context: PORTRAIT_PHOTO.context,
+  },
+  {
+    src: SEDS_PHOTO.src,
+    alt: SEDS_PHOTO.alt,
+    title: SEDS_PHOTO.title,
+    context: SEDS_PHOTO.context,
+  },
 ];
 
 export default function AboutPage() {
@@ -69,15 +174,17 @@ export default function AboutPage() {
             </div>
           </header>
 
-          <section className="mt-14 grid gap-6 sm:grid-cols-3">
-            {gallery.map((src, i) => (
+          <section className="mt-14 grid gap-6 sm:grid-cols-3" aria-label="Photos">
+            {gallery.map((photo) => (
               <div
-                key={src}
+                key={photo.src}
                 className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-border/80 bg-muted"
               >
-                <Image
-                  src={src}
-                  alt={`Gallery ${i + 1}`}
+                <BrandImage
+                  src={photo.src}
+                  alt={photo.alt}
+                  title={photo.title}
+                  context={photo.context}
                   fill
                   className="object-cover grayscale"
                   sizes="(max-width: 768px) 100vw, 33vw"
@@ -382,6 +489,15 @@ export default function AboutPage() {
                 href="https://anishsukhramani.com/remote"
               >
                 Learn more about how I work remotely
+              </a>
+              .
+            </p>
+            <p>
+              <a
+                className="text-foreground/90 underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+                href="/connect"
+              >
+                Reach out if you&apos;d like to work together
               </a>
               .
             </p>

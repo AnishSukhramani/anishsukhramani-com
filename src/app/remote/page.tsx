@@ -206,6 +206,15 @@ export default function RemotePage() {
                 someone to take ownership of a specific technical problem,
                 I&apos;d be happy to connect.
               </p>
+              <p>
+                <a
+                  className="text-foreground/90 underline decoration-border underline-offset-4 transition-colors hover:text-primary"
+                  href="/connect"
+                >
+                  Reach out if you&apos;d like to work together
+                </a>
+                .
+              </p>
             </div>
           </section>
         </div>
